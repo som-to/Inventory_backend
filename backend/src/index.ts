@@ -8,7 +8,7 @@ import 'dotenv/config';
 
 import {sql} from 'drizzle-orm';
 
-import {productsRouter, usersRouter} from './routes/index';
+import {authRouter, productsRouter, usersRouter} from './routes/index';
 import { globalErrorHandler } from './middleware/error.middleware';
 
 
@@ -53,8 +53,19 @@ app.get('/health', async (_req: Request, res: Response) => {
     }
 });
 
-app.use ('/api/products', productsRouter)
+// MOUNT 
+
+
+
+// ============ ROUTES =========
+// Auth - register, login, refresh, me 
+app.use('/api/auth', authRouter);
+
 app.use('/api/users', usersRouter);
+// Mount product-related routes under /api/products
+// Example: Get /api/product -> getAllproducts, POST /api/ products -> createProduct
+app.use ('/api/products', productsRouter);
+
 app.use(globalErrorHandler);
 app.listen(PORT, () => {
     console.log(`server is running on http://localhost:${PORT}`);
