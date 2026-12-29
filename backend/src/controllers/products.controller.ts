@@ -139,7 +139,7 @@ export async function createBulkProductsController(
     const createdProducts = await createBulkProducts(validatedProducts);
 
     res.status(201).json({
-      message: "Successfully created ${createdProducts.length} products",
+      message: `Successfully created ${createdProducts.length} products`,
       products: createdProducts,
     });
   } catch (error) {
